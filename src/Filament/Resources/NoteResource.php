@@ -3,6 +3,8 @@
 namespace TomatoPHP\FilamentNotes\Filament\Resources;
 
 use BackedEnum;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables;
@@ -122,8 +124,8 @@ class NoteResource extends Resource
             ->paginationPageOptions(['12', '24', '48'])
             ->defaultPaginationPageOption(12)
             ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+                EditAction::make(),
+                DeleteAction::make(),
             ]);
     }
 
