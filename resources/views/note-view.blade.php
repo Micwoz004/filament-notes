@@ -167,7 +167,7 @@
         line-height: 1.2em;
         font-size: {{$note->font_size}} !important;
     }
-    .fi-modal-window {
+    .fi-modal-window.filament-notes-preview-modal {
         background: {{ $note->background }} !important;
         border-radius: 5px;
         border: 2px solid {{ $note->border }};
@@ -175,7 +175,7 @@
         font-family: "{{$note->font !='null' && !empty($note->font) ? str($note->font)->replace('+', ' ') : filament()->getCurrentPanel()->getFontFamily()}}" !important;
     }
 
-    .fi-modal-window:after {
+    .fi-modal-window.filament-notes-preview-modal:after {
         display: block;
         content: "";
         position: absolute;
@@ -202,7 +202,7 @@
         line-height: 1.2em;
         font-size: {{$note->font_size}} !important;
     }
-    .fi-modal-window {
+    .fi-modal-window.filament-notes-preview-modal {
         background: {{ $note->background }} !important;
         border-radius: 5px;
         border: 2px solid {{ $note->border }};
@@ -210,7 +210,7 @@
         font-family: "{{$note->font !='null' && !empty($note->font) ? str($note->font)->replace('+', ' ') : filament()->getCurrentPanel()->getFontFamily()}}" !important;
     }
 
-    .fi-modal-window:after {
+    .fi-modal-window.filament-notes-preview-modal:after {
         display: block;
         content: "";
         position: absolute;
@@ -229,7 +229,7 @@
 </style>
 @endif
 <style>
-    .fi-modal-footer-actions button svg {
+    .fi-modal-window.filament-notes-preview-modal .fi-modal-footer-actions button svg {
         color: {{ $note->color }} !important;
     }
 </style>

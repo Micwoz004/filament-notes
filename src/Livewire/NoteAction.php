@@ -264,6 +264,9 @@ class NoteAction extends Component implements HasActions, HasForms
                 ] : [];
             })
             ->modalHeading('')
+            ->extraModalWindowAttributes([
+                'class' => 'filament-notes-preview-modal',
+            ])
             ->modalContent(function (){
                 return view('filament-notes::note-view', ['note' => $this->note]);
             })
