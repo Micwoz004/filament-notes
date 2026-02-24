@@ -2,32 +2,25 @@
 
 namespace TomatoPHP\FilamentNotes\Livewire;
 
-use App\Models\User;
-use Illuminate\Support\Str;
-use Livewire\Attributes\On;
-use TomatoPHP\FilamentAlerts\Services\SendNotification;
-use TomatoPHP\FilamentNotes\Filament\Forms\NoteForm;
-use TomatoPHP\FilamentNotes\Models\Note;
 use Filament\Actions\Action;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
+use Filament\Forms;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
-use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Concerns\InteractsWithInfolists;
-use Filament\Infolists\Contracts\HasInfolists;
 use Filament\Notifications\Notification;
-use Filament\Support\Contracts\TranslatableContentDriver;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Str;
+use Livewire\Attributes\On;
 use Livewire\Component;
-use TomatoPHP\FilamentCms\Infolists\Components\MarkdownEntry;
-use TomatoPHP\FilamentIcons\Components\IconPicker;
-use Filament\Forms;
+use TomatoPHP\FilamentAlerts\Services\SendNotification;
+use TomatoPHP\FilamentNotes\Filament\Forms\NoteForm;
+use TomatoPHP\FilamentNotes\Models\Note;
 
-class NoteAction extends Component implements HasActions, HasForms, HasInfolists
+class NoteAction extends Component implements HasActions, HasForms
 {
     use InteractsWithActions;
     use InteractsWithForms;
-    use InteractsWithInfolists;
 
     public ?Note $note=null;
     public array $checkListValue = [];
@@ -110,7 +103,7 @@ class NoteAction extends Component implements HasActions, HasForms, HasInfolists
                         })
                         ->icon('heroicon-o-check-circle'),
                     Action::make('getNoteNotification')
-                        ->hidden(!filament('filament-notes')->useNotification)
+                        ->hidden(fn (): bool => !filament('filament-notes')->useNotification || !class_exists(SendNotification::class))
                         ->iconButton()
                         ->icon('heroicon-o-bell')
                         ->tooltip(trans('filament-notes::messages.actions.notify.label'))
@@ -274,18 +267,11 @@ class NoteAction extends Component implements HasActions, HasForms, HasInfolists
             ->modalContent(function (){
                 return view('filament-notes::note-view', ['note' => $this->note]);
             })
-            ->view('filament-notes::note-action', [
-                'note' => $this->note,
-            ]);
+        ;
     }
 
-    public function render()
+    public function render(): View
     {
         return view('filament-notes::livewire.note-action');
-    }
-
-    public function makeFilamentTranslatableContentDriver(): ?TranslatableContentDriver
-    {
-        // TODO: Implement makeFilamentTranslatableContentDriver() method.
     }
 }
