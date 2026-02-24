@@ -1,4 +1,12 @@
-<div style="color: {{ $note->color }} !important;" class="note">
+<div
+    class="note filament-notes-preview-card"
+    style="
+        color: {{ $note->color }} !important;
+        background: {{ $note->background }};
+        border: 2px solid {{ $note->border }};
+        font-family: '{{ $note->font != 'null' && !empty($note->font) ? str($note->font)->replace('+', ' ') : filament()->getCurrentPanel()->getFontFamily() }}' !important;
+    "
+>
     @if($note->icon)
         <div style="color: {{$note->color}} !important;">
             <x-filament::icon icon="{{$note->icon}}" class="w-8 h-8 mb-2"  />
@@ -160,22 +168,20 @@
         @endif
 </div>
 
-
-@if($note->is_pined)
 <style>
     .note {
         line-height: 1.2em;
         font-size: {{$note->font_size}} !important;
     }
-    .fi-modal-window.filament-notes-preview-modal {
-        background: {{ $note->background }} !important;
+
+    .filament-notes-preview-card {
+        position: relative;
         border-radius: 5px;
-        border: 2px solid {{ $note->border }};
         overflow-wrap: break-word;
-        font-family: "{{$note->font !='null' && !empty($note->font) ? str($note->font)->replace('+', ' ') : filament()->getCurrentPanel()->getFontFamily()}}" !important;
+        padding: 0.25rem 0.5rem;
     }
 
-    .fi-modal-window.filament-notes-preview-modal:after {
+    .filament-notes-preview-card:after {
         display: block;
         content: "";
         position: absolute;
@@ -184,53 +190,11 @@
         top: -11px;
         left: 45%;
         border-radius: 5px;
-        border: 1px solid #6be38b;
-        background: rgba(107, 227, 139, .6);
+        border: 1px solid {{ $note->is_pined ? '#6be38b' : '#fff' }};
+        background: {{ $note->is_pined ? 'rgba(107, 227, 139, .6)' : 'rgba(254, 254, 254, .6)' }};
         -webkit-box-shadow: 0px 0 3px rgba(0,0,0,0.1);
         -moz-box-shadow: 0px 0 3px rgba(0,0,0,0.1);
         box-shadow: 0px 0 3px rgba(0,0,0,0.1);
-    }
-
-</style>
-@else
-<style>
-    .tappy
-    {
-        display: none !important;
-    }
-    .note {
-        line-height: 1.2em;
-        font-size: {{$note->font_size}} !important;
-    }
-    .fi-modal-window.filament-notes-preview-modal {
-        background: {{ $note->background }} !important;
-        border-radius: 5px;
-        border: 2px solid {{ $note->border }};
-        overflow-wrap: break-word;
-        font-family: "{{$note->font !='null' && !empty($note->font) ? str($note->font)->replace('+', ' ') : filament()->getCurrentPanel()->getFontFamily()}}" !important;
-    }
-
-    .fi-modal-window.filament-notes-preview-modal:after {
-        display: block;
-        content: "";
-        position: absolute;
-        width: 110px;
-        height: 20px;
-        top: -11px;
-        left: 45%;
-        border-radius: 5px;
-        border: 1px solid #fff;
-        background: rgba(254, 254, 254, .6);
-        -webkit-box-shadow: 0px 0 3px rgba(0,0,0,0.1);
-        -moz-box-shadow: 0px 0 3px rgba(0,0,0,0.1);
-        box-shadow: 0px 0 3px rgba(0,0,0,0.1);
-    }
-
-</style>
-@endif
-<style>
-    .fi-modal-window.filament-notes-preview-modal .fi-modal-footer-actions button svg {
-        color: {{ $note->color }} !important;
     }
 </style>
 
