@@ -8,25 +8,25 @@
     <div>
         <div class="post-it">
             <div id="sticky_note_{{$note->id}}" class="@if($note->is_pined) taped_note_pined @else taped_note @endif  w-full">
-                <div class="p-4 apply-font text-start" style="color: {{ $note->color }} !important;">
+                <div class="p-4 apply-font text-start filament-note-content" style="color: {{ $note->color }} !important;">
                     @if($note->icon)
                         <div style="color: {{$note->color}} !important;">
                             <x-filament::icon icon="{{$note->icon}}" class="w-8 h-8 mb-2"  />
                         </div>
                     @endif
                     @if($note->title)
-                        <h1 class="font-bold text-lg mb-2">{{ $note->title }}</h1>
+                        <h1 class="font-bold text-lg mb-2 filament-note-title">{{ $note->title }}</h1>
                     @endif
-                    <p style=" line-height: 1.2em;" class="prose text-wrap ">
+                    <p style=" line-height: 1.2em;" class="prose text-wrap filament-note-body">
                         {!! str($note->body)->markdown()->limit(400)->toString() !!}
                     </p>
                 </div>
 
                 @if($note->time || $note->date || $note->checklist || $note->user_id)
-                    <div class="flex justify-between gap-2 px-4 pb-4 text-sm">
+                    <div class="flex justify-between gap-2 px-4 pb-4 text-sm filament-note-meta">
                         <div>
                             @if($note->user_id)
-                                <div class="flex justify-start gap-2">
+                                <div class="flex justify-start gap-2 filament-note-author">
                                     <div class="flex flex-col justify-center items-center">
                                         <x-filament::icon icon="heroicon-s-user" class="w-4 h-4" style="color: {{$note->color}} !important;" />
                                     </div>
@@ -36,7 +36,7 @@
                                 </div>
                             @endif
                         </div>
-                        <div class="flex justify-end gap-2">
+                        <div class="flex justify-end gap-2 filament-note-meta-icons">
                             @if($note->time)
                                 <div x-tooltip="{
                                     content: '{{ $note->time }}',
@@ -142,7 +142,7 @@
                     </div>
                 @endif
                 @if($note->group || $note->status)
-                    <div class="flex justify-start gap-2 px-4 pb-4 text-sm">
+                    <div class="flex justify-start gap-2 px-4 pb-4 text-sm filament-note-tags">
                         @if($note->group && filament('filament-notes')->useGroups)
                             <span class="fi-badge fi-size-sm" style="background-color: rgba(148, 163, 184, 0.18); color: {{ $note->color }};">
                                 {{ trans('filament-notes::messages.columns.group') }}: {{ $note->group }}
@@ -176,9 +176,44 @@
                 -ms-transform: rotate(2deg);
                 transform: rotate(2deg);
                 width: 270px;
+                min-height: 160px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
                 transition-duration: 0.25s;
                 font-size: {{$note->font_size}} !important;
                 font-family: "{{$note->font !='null'  && !empty($note->font)? str($note->font)->replace('+', ' ') : filament()->getCurrentPanel()->getFontFamily()}}" !important;
+            }
+            #sticky_note_{{$note->id}} .filament-note-content {
+                padding: 1rem;
+                text-align: left;
+            }
+            #sticky_note_{{$note->id}} .filament-note-title {
+                font-size: 1.25rem !important;
+                line-height: 1.35 !important;
+                font-weight: 700 !important;
+                margin: 0 0 0.625rem 0 !important;
+                white-space: normal;
+            }
+            #sticky_note_{{$note->id}} .filament-note-body {
+                margin: 0;
+                min-height: 1.25rem;
+            }
+            #sticky_note_{{$note->id}} .filament-note-meta {
+                display: flex;
+                justify-content: space-between;
+                gap: 0.5rem;
+                padding: 0 1rem 1rem;
+                font-size: 0.95rem;
+            }
+            #sticky_note_{{$note->id}} .filament-note-author,
+            #sticky_note_{{$note->id}} .filament-note-meta-icons {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            #sticky_note_{{$note->id}} .filament-note-tags {
+                padding: 0 1rem 1rem;
             }
             #sticky_note_{{$note->id}}:hover {
                 -webkit-transform: rotate(-2deg);
