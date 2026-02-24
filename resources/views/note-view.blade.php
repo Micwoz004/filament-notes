@@ -215,8 +215,8 @@
 
     .filament-note-preview-title {
         margin: 0 0 1.125rem !important;
-        font-size: 2rem !important;
-        line-height: 1.25 !important;
+        font-size: 1.75rem !important;
+        line-height: 1.3 !important;
         font-weight: 700 !important;
         color: var(--filament-note-color) !important;
     }
@@ -228,7 +228,7 @@
 
     .filament-note-preview-meta {
         margin-top: 0.5rem;
-        font-size: 1.125rem;
+        font-size: 1rem;
     }
 
     .filament-note-preview-author {
@@ -242,8 +242,8 @@
 
     .filament-note-preview-author-name {
         margin: 0 !important;
-        font-size: 1.875rem !important;
-        line-height: 1.2 !important;
+        font-size: 1.25rem !important;
+        line-height: 1.35 !important;
         font-weight: 700 !important;
         color: var(--filament-note-color) !important;
     }
