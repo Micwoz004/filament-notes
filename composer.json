@@ -35,10 +35,8 @@
         }
     ],
     "require": {
-        "php": "^8.1|^8.2",
+        "php": "^8.2|^8.3|^8.4",
         "tomatophp/console-helpers": "^1.1",
-        "tomatophp/filament-icons": "^1.1",
-        "filament/filament": "^3.0",
-        "tomatophp/filament-types": "^1.0"
+        "filament/filament": "^5.0"
     }
 }

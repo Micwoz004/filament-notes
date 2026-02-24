@@ -5,10 +5,7 @@ namespace TomatoPHP\FilamentNotes;
 use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Nwidart\Modules\Module;
-use TomatoPHP\FilamentNotes\Filament\Pages\NotesGroups;
-use TomatoPHP\FilamentNotes\Filament\Pages\NotesStatus;
 use TomatoPHP\FilamentNotes\Filament\Resources\NoteResource;
-use TomatoPHP\FilamentNotes\Livewire\NoteAction;
 
 class FilamentNotesPlugin implements Plugin
 {
@@ -88,14 +85,7 @@ class FilamentNotesPlugin implements Plugin
         if($this->isActive) {
             $panel->resources([
                 NoteResource::class,
-            ])
-                ->pages([
-                    NotesGroups::class,
-                    NotesStatus::class,
-                ])
-                ->livewireComponents([
-                    NoteAction::class
-                ]);
+            ]);
         }
 
     }

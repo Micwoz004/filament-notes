@@ -2,20 +2,14 @@
 
 namespace TomatoPHP\FilamentNotes\Filament\Resources;
 
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Tables;
+use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use TomatoPHP\FilamentNotes\Filament\Forms\NoteForm;
 use TomatoPHP\FilamentNotes\Filament\Resources\NoteResource\Pages;
-use TomatoPHP\FilamentNotes\Filament\Resources\NoteResource\RelationManagers;
 use TomatoPHP\FilamentNotes\Models\Note;
-use Filament\Forms;
-use Filament\Forms\Form;
-use Filament\Resources\Resource;
-use Filament\Tables;
-use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
-use TomatoPHP\FilamentIcons\Components\IconPicker;
-use TomatoPHP\FilamentTypes\Models\Type;
 
 class NoteResource extends Resource
 {
@@ -50,9 +44,9 @@ class NoteResource extends Resource
         return trans('filament-notes::messages.title');
     }
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form->schema(NoteForm::make());
+        return $schema->schema(NoteForm::make());
     }
 
     public static function table(Table $table): Table
@@ -109,31 +103,18 @@ class NoteResource extends Resource
                     ->label(trans('filament-notes::messages.columns.is_public'))
                     ->boolean(),
             ])
-            ->content(fn() => view('filament-notes::note-table'))
             ->groups($groups)
             ->filters([
                 Tables\Filters\SelectFilter::make('group')
                     ->hidden(!filament('filament-notes')->useGroups)
                     ->searchable()
                     ->label('Filter By Group')
-                    ->options(
-                        Type::query()
-                            ->where('for', 'notes')
-                            ->where('type', 'groups')
-                            ->pluck('name', 'key')
-                            ->toArray()
-                    ),
+                    ->options(fn (): array => static::getDistinctColumnOptions('group')),
                 Tables\Filters\SelectFilter::make('status')
-                    ->hidden(!filament('filament-notes')->useGroups)
+                    ->hidden(!filament('filament-notes')->useStatus)
                     ->searchable()
                     ->label('Filter By Status')
-                    ->options(
-                        Type::query()
-                            ->where('for', 'notes')
-                            ->where('type', 'status')
-                            ->pluck('name', 'key')
-                            ->toArray()
-                    ),
+                    ->options(fn (): array => static::getDistinctColumnOptions('status')),
                 Tables\Filters\TernaryFilter::make('is_public'),
                 Tables\Filters\TernaryFilter::make('is_pined'),
             ])
@@ -150,5 +131,15 @@ class NoteResource extends Resource
         return [
             'index' => Pages\ManageNotes::route('/'),
         ];
+    }
+
+    protected static function getDistinctColumnOptions(string $column): array
+    {
+        return Note::query()
+            ->whereNotNull($column)
+            ->distinct()
+            ->orderBy($column)
+            ->pluck($column, $column)
+            ->toArray();
     }
 }

@@ -2,22 +2,22 @@
 
 namespace TomatoPHP\FilamentNotes\Filament\Forms;
 
-use TomatoPHP\FilamentIcons\Components\IconPicker;
 use Filament\Forms;
-use TomatoPHP\FilamentTypes\Models\Type;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Tabs;
 
 class NoteForm
 {
     public static function make(): array
     {
         return [
-            Forms\Components\Grid::make([
+            Grid::make([
                 'sm' => 1,
                 'lg' => 1
             ])->schema([
-                Forms\Components\Tabs::make()
+                Tabs::make('note_tabs')
                     ->tabs([
-                        Forms\Components\Tabs\Tab::make(trans('filament-notes::messages.tabs.general'))
+                        Tabs\Tab::make(trans('filament-notes::messages.tabs.general'))
                             ->schema([
                                 Forms\Components\TextInput::make('title')
                                     ->label(trans('filament-notes::messages.columns.title'))
@@ -40,10 +40,11 @@ class NoteForm
                                 'sm' => 1,
                                 'lg' => 2
                             ]),
-                        Forms\Components\Tabs\Tab::make(trans('filament-notes::messages.tabs.style'))
+                        Tabs\Tab::make(trans('filament-notes::messages.tabs.style'))
                             ->schema([
-                                IconPicker::make('icon')
+                                Forms\Components\TextInput::make('icon')
                                     ->label(trans('filament-notes::messages.columns.icon'))
+                                    ->placeholder('heroicon-o-bookmark')
                                     ->columnSpanFull(),
                                 Forms\Components\ColorPicker::make('background')
                                     ->label(trans('filament-notes::messages.columns.background'))
@@ -64,28 +65,14 @@ class NoteForm
                                         '1.5em' => 'LG',
                                         '1.75em' => 'XL'
                                     ]),
-                                Forms\Components\Select::make('group')
+                                Forms\Components\TextInput::make('group')
                                     ->hidden(!filament('filament-notes')->useGroups)
                                     ->label(trans('filament-notes::messages.columns.group'))
-                                    ->searchable()
-                                    ->options(
-                                        Type::query()
-                                            ->where('for', 'notes')
-                                            ->where('type', 'groups')
-                                            ->pluck('name', 'key')
-                                            ->toArray()
-                                    ),
-                                Forms\Components\Select::make('status')
+                                    ->maxLength(255),
+                                Forms\Components\TextInput::make('status')
                                     ->hidden(!filament('filament-notes')->useStatus)
                                     ->label(trans('filament-notes::messages.columns.status'))
-                                    ->searchable()
-                                    ->options(
-                                        Type::query()
-                                            ->where('for', 'notes')
-                                            ->where('type', 'status')
-                                            ->pluck('name', 'key')
-                                            ->toArray()
-                                    ),
+                                    ->maxLength(255),
 //                                Forms\Components\Select::make('font')
 //                                    ->label(trans('filament-notes::messages.columns.font'))
 //                                    ->searchable()
