@@ -11,9 +11,9 @@
         </div>
     @endif
         @if($note->title)
-            <h1 class="font-bold text-lg mb-2">{{ $note->title }}</h1>
+            <h1 class="font-bold text-lg mb-2 filament-note-preview-title">{{ $note->title }}</h1>
         @endif
-        <p class="prose text-wrap">
+        <p class="prose text-wrap filament-note-preview-body">
             {!! str($note->body)->markdown()->limit(400)->toString() !!}
         </p>
 
@@ -33,15 +33,15 @@
         @endif
 
         @if($note->time || $note->date || $note->checklist || $note->user_id)
-            <div class="flex justify-between gap-2 py-4 text-sm">
+            <div class="flex justify-between gap-2 py-4 text-sm filament-note-preview-meta">
                 <div>
                     @if($note->user_id)
-                        <div class="flex justify-start gap-2">
+                        <div class="flex justify-start gap-2 filament-note-preview-author">
                             <div class="flex flex-col justify-center items-center">
                                 <x-filament::icon icon="heroicon-s-user" class="w-4 h-4" style="color: {{$note->color}} !important;" />
                             </div>
                             <div class="flex flex-col justify-center items-center">
-                                <h1 class="font-bold">{{ $note->user?->name }}</h1>
+                                <h1 class="font-bold filament-note-preview-author-name">{{ $note->user?->name }}</h1>
                             </div>
                         </div>
                     @endif
@@ -192,6 +192,12 @@
 
     .fi-modal-window.filament-notes-preview-modal:has(.filament-notes-preview-card) .fi-modal-footer-actions {
         justify-content: flex-start !important;
+        gap: 0.75rem !important;
+        padding-inline-start: 0.25rem !important;
+    }
+
+    .fi-modal-window.filament-notes-preview-modal:has(.filament-notes-preview-card) .fi-ac-icon-btn-action {
+        font-size: 1rem !important;
     }
 
     .note {
@@ -204,7 +210,42 @@
         border-radius: 0.5rem;
         overflow-wrap: break-word;
         min-height: 11rem;
-        padding: 0.75rem 1rem 1.75rem;
+        padding: 1.5rem 1.5rem 1.75rem;
+    }
+
+    .filament-note-preview-title {
+        margin: 0 0 1.125rem !important;
+        font-size: 2rem !important;
+        line-height: 1.25 !important;
+        font-weight: 700 !important;
+        color: var(--filament-note-color) !important;
+    }
+
+    .filament-note-preview-body {
+        margin: 0;
+        min-height: 1.5rem;
+    }
+
+    .filament-note-preview-meta {
+        margin-top: 0.5rem;
+        font-size: 1.125rem;
+    }
+
+    .filament-note-preview-author {
+        gap: 0.625rem !important;
+    }
+
+    .filament-note-preview-author svg {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    .filament-note-preview-author-name {
+        margin: 0 !important;
+        font-size: 1.875rem !important;
+        line-height: 1.2 !important;
+        font-weight: 700 !important;
+        color: var(--filament-note-color) !important;
     }
 
     .filament-notes-preview-card:after {
