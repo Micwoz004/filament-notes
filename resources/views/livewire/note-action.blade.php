@@ -1,5 +1,5 @@
 <div>
-    {{ $this->getNoteViewAction }}
+    @include('filament-notes::note-action', ['note' => $note])
 
     <x-filament-actions::modals />
 </div>

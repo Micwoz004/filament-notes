@@ -1,9 +1,8 @@
-<x-filament-actions::action
-    :action="$action"
-    dynamic-component="filament::button"
-    color="null"
-    style="box-shadow: none;"
-    class="cursor-pointer"
+<button
+    type="button"
+    wire:click="mountAction('getNoteViewAction')"
+    class="cursor-pointer bg-transparent p-0 text-start"
+    style="border: none; box-shadow: none;"
 >
 
     <div>
@@ -241,4 +240,4 @@
         @endif
 
     </div>
-</x-filament-actions::action>
+</button>
