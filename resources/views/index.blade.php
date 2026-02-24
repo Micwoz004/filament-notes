@@ -61,14 +61,14 @@
                     @if($note->group || $note->status)
                         <div class="flex justify-start gap-2 px-4 pb-4 text-sm">
                             @if($note->group && filament('filament-notes')->useGroups)
-                                <div>
-                                    <x-tomato-type label="{{ trans('filament-notes::messages.columns.group') }}" :type="type_of($note->group, 'notes', 'groups')" />
-                                </div>
+                                <span class="fi-badge fi-size-sm" style="background-color: rgba(148, 163, 184, 0.18); color: {{ $note->color }};">
+                                    {{ trans('filament-notes::messages.columns.group') }}: {{ $note->group }}
+                                </span>
                             @endif
                             @if($note->status && filament('filament-notes')->useStatus)
-                                <div>
-                                    <x-tomato-type label="{{ trans('filament-notes::messages.columns.status') }}" :type="type_of($note->status, 'notes', 'status')" />
-                                </div>
+                                <span class="fi-badge fi-size-sm" style="background-color: rgba(148, 163, 184, 0.18); color: {{ $note->color }};">
+                                    {{ trans('filament-notes::messages.columns.status') }}: {{ $note->status }}
+                                </span>
                             @endif
                         </div>
                     @endif
