@@ -232,6 +232,9 @@ class NoteAction extends Component implements HasActions, HasForms
                         ->label(trans('filament-notes::messages.actions.edit'))
                         ->fillForm($this->note->toArray())
                         ->cancelParentActions()
+                        ->extraModalWindowAttributes([
+                            'class' => 'filament-notes-edit-modal',
+                        ])
                         ->form(NoteForm::make())
                         ->action(function (array $data) {
                            $this->note->update($data);
@@ -264,8 +267,14 @@ class NoteAction extends Component implements HasActions, HasForms
                 ] : [];
             })
             ->modalHeading('')
-            ->extraModalWindowAttributes([
+            ->extraModalWindowAttributes(fn (): array => [
                 'class' => 'filament-notes-preview-modal',
+                'style' => sprintf(
+                    '--filament-note-background: %s; --filament-note-border: %s; --filament-note-color: %s;',
+                    $this->note?->background ?? '#F4F39E',
+                    $this->note?->border ?? '#DEE184',
+                    $this->note?->color ?? '#47576B',
+                ),
             ])
             ->modalContent(function (){
                 return view('filament-notes::note-view', ['note' => $this->note]);

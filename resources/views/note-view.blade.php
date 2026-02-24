@@ -2,8 +2,6 @@
     class="note filament-notes-preview-card"
     style="
         color: {{ $note->color }} !important;
-        background: {{ $note->background }};
-        border: 2px solid {{ $note->border }};
         font-family: '{{ $note->font != 'null' && !empty($note->font) ? str($note->font)->replace('+', ' ') : filament()->getCurrentPanel()->getFontFamily() }}' !important;
     "
 >
@@ -169,6 +167,33 @@
 </div>
 
 <style>
+    .fi-modal-window.filament-notes-preview-modal:has(.filament-notes-preview-card) {
+        background: var(--filament-note-background) !important;
+        border: 2px solid var(--filament-note-border) !important;
+        color: var(--filament-note-color) !important;
+    }
+
+    .fi-modal-window.filament-notes-preview-modal:has(.filament-notes-preview-card) .fi-modal-header,
+    .fi-modal-window.filament-notes-preview-modal:has(.filament-notes-preview-card) .fi-modal-content,
+    .fi-modal-window.filament-notes-preview-modal:has(.filament-notes-preview-card) .fi-modal-footer {
+        background: transparent !important;
+        border-color: var(--filament-note-border) !important;
+    }
+
+    .fi-modal-window.filament-notes-preview-modal:has(.filament-notes-preview-card) .fi-modal-close-btn,
+    .fi-modal-window.filament-notes-preview-modal:has(.filament-notes-preview-card) .fi-ac-icon-btn-action,
+    .fi-modal-window.filament-notes-preview-modal:has(.filament-notes-preview-card) .fi-ac-link-action {
+        color: var(--filament-note-color) !important;
+    }
+
+    .fi-modal-window.filament-notes-preview-modal:has(.filament-notes-preview-card) .fi-modal-footer {
+        border-top-width: 0 !important;
+    }
+
+    .fi-modal-window.filament-notes-preview-modal:has(.filament-notes-preview-card) .fi-modal-footer-actions {
+        justify-content: flex-start !important;
+    }
+
     .note {
         line-height: 1.2em;
         font-size: {{$note->font_size}} !important;
@@ -176,9 +201,10 @@
 
     .filament-notes-preview-card {
         position: relative;
-        border-radius: 5px;
+        border-radius: 0.5rem;
         overflow-wrap: break-word;
-        padding: 0.25rem 0.5rem;
+        min-height: 11rem;
+        padding: 0.75rem 1rem 1.75rem;
     }
 
     .filament-notes-preview-card:after {
@@ -188,7 +214,8 @@
         width: 110px;
         height: 20px;
         top: -11px;
-        left: 45%;
+        left: 50%;
+        transform: translateX(-50%);
         border-radius: 5px;
         border: 1px solid {{ $note->is_pined ? '#6be38b' : '#fff' }};
         background: {{ $note->is_pined ? 'rgba(107, 227, 139, .6)' : 'rgba(254, 254, 254, .6)' }};
