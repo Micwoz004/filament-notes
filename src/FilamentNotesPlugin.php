@@ -4,6 +4,7 @@ namespace TomatoPHP\FilamentNotes;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
+use Nwidart\Modules\Facades\Module as ModuleFacade;
 use Nwidart\Modules\Module;
 use TomatoPHP\FilamentNotes\Filament\Resources\NoteResource;
 
@@ -75,14 +76,17 @@ class FilamentNotesPlugin implements Plugin
 
     public function register(Panel $panel): void
     {
-        if(class_exists(Module::class) && \Nwidart\Modules\Facades\Module::find('FilamentNotes')?->isEnabled()){
+        if (
+            class_exists(Module::class)
+            && class_exists(ModuleFacade::class)
+            && ModuleFacade::find('FilamentNotes')?->isEnabled()
+        ) {
             $this->isActive = true;
-        }
-        else {
+        } else {
             $this->isActive = true;
         }
 
-        if($this->isActive) {
+        if ($this->isActive) {
             $panel->resources([
                 NoteResource::class,
             ]);

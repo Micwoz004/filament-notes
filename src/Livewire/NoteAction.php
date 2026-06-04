@@ -9,6 +9,7 @@ use Filament\Forms;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
+use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Livewire\Attributes\On;
@@ -132,8 +133,8 @@ class NoteAction extends Component implements HasActions, HasForms
                             Forms\Components\Select::make('model_id')
                                 ->label(trans('filament-alerts::messages.notifications.form.user'))
                                 ->searchable()
-                                ->hidden(fn (Forms\Get $get): bool => $get('privacy') !== 'private')
-                                ->options(fn (Forms\Get $get) => $get('model_type') ? $get('model_type')::pluck('name', 'id')->toArray() : [])
+                                ->hidden(fn (Get $get): bool => $get('privacy') !== 'private')
+                                ->options(fn (Get $get) => $get('model_type') ? $get('model_type')::pluck('name', 'id')->toArray() : [])
                                 ->required(),
                         ])
                         ->cancelParentActions()
@@ -201,8 +202,8 @@ class NoteAction extends Component implements HasActions, HasForms
                                 ->label(trans('filament-notes::messages.actions.user_access.form.model_id'))
                                 ->searchable()
                                 ->multiple()
-                                ->hidden(fn (Forms\Get $get): bool => !$get('model_type'))
-                                ->options(fn (Forms\Get $get) => $get('model_type') ? $get('model_type')::where('id', '!=', auth()->user()->id)->pluck('name', 'id')->toArray() : []),
+                                ->hidden(fn (Get $get): bool => !$get('model_type'))
+                                ->options(fn (Get $get) => $get('model_type') ? $get('model_type')::where('id', '!=', auth()->user()->id)->pluck('name', 'id')->toArray() : []),
                         ])
                         ->action(function(array $data){
                             if(count($data['model_id']) === 0){
